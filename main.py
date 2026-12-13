@@ -26,6 +26,7 @@ def validated_review() -> str:
     assert len(text.split()) <= 25, f"review is {len(text.split())} words"
     assert text.endswith("stars."), "review must close with a star rating"
     assert text.count(".") == 1, "review must be a single sentence"
+    assert "\n" not in text, "review must be a single line"
     return text
 
 
